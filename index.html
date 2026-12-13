@@ -5,192 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Futuristic 3D Kinetic Portfolio</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body {
-      background: #020205;
-      color: #e2e8f0;
-      overflow-x: hidden;
-      overscroll-behavior-y: none;
-    }
-
-    #bg-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      touch-action: pan-y;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem;
-      pointer-events: none;
-    }
-
-    .hero {
-      min-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .hud-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      width: fit-content;
-      padding: 0.4rem 0.9rem;
-      border-radius: 4px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(0, 240, 255, 0.45);
-      color: #00f0ff;
-      font-size: 0.78rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      background: #00f0ff;
-      border-radius: 50%;
-      box-shadow: 0 0 10px #00f0ff;
-      animation: pulse 1.5s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    h1 {
-      font-size: clamp(2.5rem, 8vw, 4.6rem);
-      line-height: 1.05;
-      font-weight: 900;
-      letter-spacing: -1px;
-      background: linear-gradient(135deg, #ffffff 15%, #94a3b8 55%, #00f0ff 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      margin-top: 1.1rem;
-      font-size: 1.05rem;
-      color: #cbd5e1;
-      max-width: 520px;
-      line-height: 1.6;
-    }
-
-    .swipe-hint {
-      margin-top: 1rem;
-      font-size: 0.85rem;
-      color: #00f0ff;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .btn-group {
-      margin-top: 2rem;
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      pointer-events: auto;
-    }
-
-    .btn {
-      padding: 0.85rem 1.6rem;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: transform 0.25s ease;
-    }
-
-    .btn-primary {
-      background: linear-gradient(90deg, #00f0ff, #3b82f6);
-      color: #020205;
-      box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
-    }
-
-    .btn-glass {
-      background: rgba(10, 12, 20, 0.75);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(12px);
-    }
-
-    .btn:active { transform: scale(0.95); }
-
-    .section-title {
-      font-size: 1.4rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #f8fafc;
-      margin: 3rem 0 1.5rem;
-      border-left: 3px solid #00f0ff;
-      padding-left: 0.75rem;
-    }
-
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-      pointer-events: auto;
-    }
-
-    .card {
-      background: rgba(8, 10, 18, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 1.6rem;
-      backdrop-filter: blur(16px);
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #020205; color: #e2e8f0; overflow-x: hidden; overscroll-behavior-y: none; }
+    #bg-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; touch-action: pan-y; }
+    .container { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; padding: 2rem 1.25rem; pointer-events: none; }
+    .hero { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; }
+    .hud-tag { display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content; padding: 0.4rem 0.9rem; border-radius: 4px; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(0, 240, 255, 0.45); color: #00f0ff; font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.25rem; }
+    .pulse-dot { width: 7px; height: 7px; background: #00f0ff; border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    h1 { font-size: clamp(2.5rem, 8vw, 4.6rem); line-height: 1.05; font-weight: 900; background: linear-gradient(135deg, #ffffff 15%, #94a3b8 55%, #00f0ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { margin-top: 1.1rem; font-size: 1.05rem; color: #cbd5e1; max-width: 520px; line-height: 1.6; }
+    .swipe-hint { margin-top: 1rem; font-size: 0.85rem; color: #00f0ff; letter-spacing: 1px; text-transform: uppercase; }
+    .btn-group { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; pointer-events: auto; }
+    .btn { padding: 0.85rem 1.6rem; border-radius: 6px; font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; }
+    .btn-primary { background: linear-gradient(90deg, #00f0ff, #3b82f6); color: #020205; }
+    .btn-glass { background: rgba(10, 12, 20, 0.75); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(12px); }
+    .section-title { font-size: 1.4rem; letter-spacing: 2px; text-transform: uppercase; color: #f8fafc; margin: 3rem 0 1.5rem; border-left: 3px solid #00f0ff; padding-left: 0.75rem; }
+    .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; pointer-events: auto; }
+    .card { background: rgba(8, 10, 18, 0.8); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; padding: 1.6rem; backdrop-filter: blur(16px); }
     .card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; color: #ffffff; }
     .card p { font-size: 0.92rem; color: #94a3b8; line-height: 1.55; margin-bottom: 1.2rem; }
     .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .tag {
-      font-size: 0.72rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      background: rgba(0, 240, 255, 0.1);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      color: #00f0ff;
-    }
+    .tag { font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 4px; background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.3); color: #00f0ff; }
   </style>
 </head>
 <body>
-
   <canvas id="bg-canvas"></canvas>
-
   <main class="container">
     <section class="hero">
       <div class="hud-tag"><span class="pulse-dot"></span> System Online // Interactive 3D</div>
       <h1>NEXT-GEN WEB ARCHITECT.</h1>
-      <p class="subtitle">Hi, I'm <strong>Your Name</strong>. I engineer high-performance web applications, kinetic WebGL interfaces, and futuristic digital products.</p>
+      <p class="subtitle">Hi, I'm <strong>Your Name</strong>. I engineer high-performance web applications, kinetic 3D interfaces, and futuristic digital products.</p>
       <div class="swipe-hint">⚡ Swipe fast anywhere to shatter the core</div>
       <div class="btn-group">
         <a href="#projects" class="btn btn-primary">Initialize Work</a>
         <a href="https://github.com" target="_blank" class="btn btn-glass">GitHub Node</a>
       </div>
     </section>
-
     <section id="projects">
       <h2 class="section-title">Deployed Systems</h2>
       <div class="bento-grid">
         <div class="card">
           <h3>Kinetic Particle Core</h3>
-          <p>Custom WebGL physics engine that fractures a 3D dark-matter helix into thousands of independent spheres on high-velocity touch gestures.</p>
-          <div class="tags"><span class="tag">Three.js</span><span class="tag">Physics</span><span class="tag">60 FPS</span></div>
+          <p>Custom 3D physics engine that fractures a dark-matter helix into thousands of glowing micro-spheres on fast touch gestures.</p>
+          <div class="tags"><span class="tag">3D Engine</span><span class="tag">Physics</span><span class="tag">60 FPS</span></div>
         </div>
         <div class="card">
           <h3>Live Derivatives Terminal</h3>
@@ -206,174 +64,137 @@
     </section>
   </main>
 
-  <script src="https://unpkg.com"></script>
   <script>
     const canvas = document.getElementById('bg-canvas');
-    const scene = new THREE.Scene();
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
 
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.z = 22;
-
-    const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    function createSphereTexture() {
-      const size = 64;
-      const c = document.createElement('canvas');
-      c.width = size;
-      c.height = size;
-      const ctx = c.getContext('2d');
-      const grad = ctx.createRadialGradient(size / 2, size / 2, 2, size / 2, size / 2, size / 2);
-      grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-      grad.addColorStop(0.4, 'rgba(160, 225, 255, 0.9)');
-      grad.addColorStop(0.75, 'rgba(90, 40, 220, 0.35)');
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, size, size);
-      return new THREE.CanvasTexture(c);
-    }
-
-    const count = 3600;
-    const geometry = new THREE.BufferGeometry();
-    const positions = new Float32Array(count * 3);
-    const originalPositions = new Float32Array(count * 3);
-    const velocities = new Float32Array(count * 3);
-    const randomDirs = new Float32Array(count * 3);
-    const colors = new Float32Array(count * 3);
-
-    const cDarkSlate = new THREE.Color('#2e1065');
-    const cNeonViolet = new THREE.Color('#7c3aed');
-    const cCyberCyan = new THREE.Color('#00f0ff');
+    const particles = [];
+    const count = 1400;
 
     for (let i = 0; i < count; i++) {
-      const i3 = i * 3;
       const t = i / count;
       const strand = i % 3;
-      const angle = t * Math.PI * 16 + (strand * (Math.PI * 2 / 3));
-      const ribbonThickness = (Math.random() - 0.5) * 1.1;
-      const radius = 3.2 + Math.sin(t * Math.PI) * 1.8 + ribbonThickness;
+      const angle = t * Math.PI * 14 + (strand * Math.PI * 2 / 3);
+      const thickness = (Math.random() - 0.5) * 32;
+      const baseR = 95 + Math.sin(t * Math.PI) * 55 + thickness;
 
-      const x = Math.cos(angle) * radius;
-      const y = (t - 0.5) * 32 + (Math.random() - 0.5) * 0.6;
-      const z = Math.sin(angle) * radius;
-
-      positions[i3] = originalPositions[i3] = x;
-      positions[i3 + 1] = originalPositions[i3 + 1] = y;
-      positions[i3 + 2] = originalPositions[i3 + 2] = z;
+      const ox = Math.cos(angle) * baseR;
+      const oy = (t - 0.5) * (H * 0.85) + (Math.random() - 0.5) * 14;
+      const oz = Math.sin(angle) * baseR;
 
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos((Math.random() * 2) - 1);
-      const speed = 0.8 + Math.random() * 2.0;
-      randomDirs[i3] = Math.sin(phi) * Math.cos(theta) * speed;
-      randomDirs[i3 + 1] = Math.sin(phi) * Math.sin(theta) * speed;
-      randomDirs[i3 + 2] = Math.cos(phi) * speed;
+      const spd = 8 + Math.random() * 22;
 
-      let col;
-      if (Math.abs(ribbonThickness) > 0.35 || Math.random() > 0.75) {
-        col = cCyberCyan.clone().lerp(cNeonViolet, Math.random() * 0.3);
-      } else {
-        col = cDarkSlate.clone().lerp(cNeonViolet, Math.random());
-      }
-
-      colors[i3] = col.r;
-      colors[i3 + 1] = col.g;
-      colors[i3 + 2] = col.b;
+      const isCyan = Math.abs(thickness) > 10 || Math.random() > 0.78;
+      particles.push({
+        ox: ox, oy: oy, oz: oz,
+        x: ox, y: oy, z: oz,
+        vx: 0, vy: 0, vz: 0,
+        dx: Math.sin(phi) * Math.cos(theta) * spd,
+        dy: Math.sin(phi) * Math.sin(theta) * spd,
+        dz: Math.cos(phi) * spd,
+        r: isCyan ? 2.1 : 1.7,
+        color: isCyan ? '#00f0ff' : (Math.random() > 0.5 ? '#6d28d9' : '#31107a')
+      });
     }
 
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-    const material = new THREE.PointsMaterial({
-      size: 0.32,
-      map: createSphereTexture(),
-      vertexColors: true,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending
-    });
-
-    const spiral = new THREE.Points(geometry, material);
-    spiral.rotation.z = 0.28;
-    scene.add(spiral);
-
+    let rotY = 0, targetTiltX = 0, targetShiftX = 0;
     let lastX = 0, lastY = 0, lastTime = performance.now();
-    let targetRotX = 0, targetPosX = 0;
-    let shatterEnergy = 0;
+    let shatter = 0;
 
-    function handleMove(x, y) {
+    function onPointer(x, y) {
       const now = performance.now();
       const dt = Math.max(now - lastTime, 8);
-      const dx = x - lastX;
-      const dy = y - lastY;
-      const speed = Math.hypot(dx, dy) / dt;
+      const mx = x - lastX;
+      const my = y - lastY;
+      const speed = Math.hypot(mx, my) / dt;
 
-      targetPosX = ((x / window.innerWidth) - 0.5) * 4.5;
-      targetRotX = ((y / window.innerHeight) - 0.5) * 1.4;
+      targetShiftX = (x - W / 2) * 0.25;
+      targetTiltX = (y - H / 2) * 0.0015;
 
-if (speed > 1.1) {
-const boost = Math.min((speed - 1.0) * 0.55, 1.8);
-shatterEnergy = Math.min(shatterEnergy + boost, 2.5);
-for (let i = 0; i < count; i++) {
-const i3 = i * 3;
-velocities[i3] += (randomDirs[i3] + dx * 0.01) * boost;
-velocities[i3 + 1] += (randomDirs[i3 + 1] - dy * 0.01) * boost;
-velocities[i3 + 2] += randomDirs[i3 + 2] * boost;
-}
-}
-lastX = x;
-lastY = y;
-lastTime = now;
-}
-window.addEventListener('touchstart', function(e) {
-if (e.touches && e.touches.length > 0) {
-lastX = e.touches[0].clientX;
-lastY = e.touches[0].clientY;
-lastTime = performance.now();
-}
-}, { passive: true });
-window.addEventListener('touchmove', function(e) {
-if (e.touches && e.touches.length > 0) {
-handleMove(e.touches[0].clientX, e.touches[0].clientY);
-}
-}, { passive: true });
-window.addEventListener('mousemove', function(e) {
-handleMove(e.clientX, e.clientY);
-});
-window.addEventListener('resize', function() {
-camera.aspect = window.innerWidth / window.innerHeight;
-camera.updateProjectionMatrix();
-renderer.setSize(window.innerWidth, window.innerHeight);
-});
-const clock = new THREE.Clock();
-function animate() {
-const elapsed = clock.getElapsedTime();
-const posAttr = geometry.attributes.position;
-const posArr = posAttr.array;
-const springStrength = 0.045;
-const damping = 0.86;
-for (let i = 0; i < count; i++) {
-const i3 = i * 3;
-const ax = (originalPositions[i3] - posArr[i3]) * springStrength;
-const ay = (originalPositions[i3 + 1] - posArr[i3 + 1]) * springStrength;
-const az = (originalPositions[i3 + 2] - posArr[i3 + 2]) * springStrength;
-velocities[i3] = (velocities[i3] + ax) * damping;
-velocities[i3 + 1] = (velocities[i3 + 1] + ay) * damping;
-velocities[i3 + 2] = (velocities[i3 + 2] + az) * damping;
-posArr[i3] += velocities[i3];
-posArr[i3 + 1] += velocities[i3 + 1];
-posArr[i3 + 2] += velocities[i3 + 2];
-}
-posAttr.needsUpdate = true;
-shatterEnergy *= 0.94;
-material.size = Math.max(0.14, 0.32 - shatterEnergy * 0.08);
-spiral.rotation.y = elapsed * 0.35;
-spiral.rotation.x += (targetRotX - spiral.rotation.x) * 0.06;
-spiral.position.x += (targetPosX - spiral.position.x) * 0.06;
-renderer.render(scene, camera);
-requestAnimationFrame(animate);
-}
-animate();
-      </script>
+      if (speed > 1.0) {
+        const power = Math.min((speed - 0.9) * 0.85, 2.5);
+        shatter = Math.min(shatter + power, 3.0);
+        for (let i = 0; i < count; i++) {
+          const p = particles[i];
+          p.vx += (p.dx + mx * 0.25) * power;
+          p.vy += (p.dy + my * 0.25) * power;
+          p.vz += p.dz * power;
+        }
+      }
+      lastX = x; lastY = y; lastTime = now;
+    }
+
+    window.addEventListener('touchstart', function(e) {
+      const t = e.touches.item(0);
+      if (t) { lastX = t.clientX; lastY = t.clientY; lastTime = performance.now(); }
+    }, { passive: true });
+
+    window.addEventListener('touchmove', function(e) {
+      const t = e.touches.item(0);
+      if (t) { onPointer(t.clientX, t.clientY); }
+    }, { passive: true });
+
+    window.addEventListener('mousemove', function(e) { onPointer(e.clientX, e.clientY); });
+
+    window.addEventListener('resize', function() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+
+    let curShiftX = 0, curTiltX = 0;
+    function render() {
+      ctx.fillStyle = 'rgba(2, 2, 5, 0.35)';
+      ctx.fillRect(0, 0, W, H);
+
+      rotY += 0.015;
+      curShiftX += (targetShiftX - curShiftX) * 0.06;
+      curTiltX += (targetTiltX - curTiltX) * 0.06;
+      shatter *= 0.93;
+
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const fov = 420;
+      const cx = W / 2 + curShiftX;
+      const cy = H / 2;
+
+      ctx.globalCompositeOperation = 'lighter';
+
+      for (let i = 0; i < count; i++) {
+        const p = particles[i];
+        p.vx = (p.vx + (p.ox - p.x) * 0.045) * 0.86;
+        p.vy = (p.vy + (p.oy - p.y) * 0.045) * 0.86;
+        p.vz = (p.vz + (p.oz - p.z) * 0.045) * 0.86;
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.z += p.vz;
+
+        const rx = p.x * cosY - p.z * sinY;
+        const rz = p.z * cosY + p.x * sinY;
+        const ry = p.y + rz * curTiltX;
+
+        const scale = fov / (fov + rz + 260);
+        if (scale > 0) {
+          const sx = cx + rx * scale;
+          const sy = cy + ry * scale;
+          const radius = Math.max(0.7, (p.r - shatter * 0.25) * scale);
+
+          ctx.beginPath();
+          ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+      }
+
+      ctx.globalCompositeOperation = 'source-over';
+      requestAnimationFrame(render);
+    }
+
+    render();
+  </script>
 </body>
 </html>
