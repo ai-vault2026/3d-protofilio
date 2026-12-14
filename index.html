@@ -92,7 +92,6 @@
     const R = Math.min(W, H) * 0.22;
     const PHI = (1 + Math.sqrt(5)) / 2;
 
-    // --- Synthesized Cosmic Audio Engine ---
     let audioCtx = null;
     let soundOn = true;
     let droneOsc = null;
@@ -205,7 +204,6 @@
       noise.start(now);
     }
 
-    // --- Simulation State ---
     let zoom = 1;
     let tZoom = 1;
     let panX = 0;
@@ -272,9 +270,10 @@
         const edge = s.pts[i].r > 1.8;
         s.pts[i].color = getParticleColor(newType, edge);
       }
-}
-function syncUI() {
-addBtn.classList.toggle('off', exploding);
+    }
+
+    function syncUI() {
+      addBtn.classList.toggle('off', exploding);
 const normCount = spheres.filter(function(s) { return s.type === 'normal'; }).length;
 normBtn.classList.toggle('off', normCount >= 5 || exploding);
 blueBtn.classList.toggle('off', exploding);
@@ -351,6 +350,7 @@ initAudio();
 if (exploding || spheres.some(function(s) { return s.type === 'red'; })) return;
 spawnExtraSphere('red');
 };
+
 function proj(s) {
 const sc = (500 / (500 + R * 2.4)) * zoom;
 return {
@@ -437,6 +437,7 @@ lx = x;
 ly = y;
 lTime = now;
 }
+
 function end() {
 dragMode = null;
 grabbed = null;
@@ -458,24 +459,24 @@ window.addEventListener('touchstart', function(e) {
 if (e.touches.length === 2) {
 dragMode = null;
 grabbed = null;
-const t0 = e.touches[0];
-const t1 = e.touches[1];
+const t0 = e.touches.item(0);
+const t1 = e.touches.item(1);
 pinchDist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
 } else if (e.touches.length === 1) {
-const t = e.touches[0];
+const t = e.touches.item(0);
 if (t) start(t.clientX, t.clientY);
 }
 }, { passive: true });
 window.addEventListener('touchmove', function(e) {
 if (e.touches.length === 2 && pinchDist) {
-const t0 = e.touches[0];
-const t1 = e.touches[1];
+const t0 = e.touches.item(0);
+const t1 = e.touches.item(1);
 const d = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
 const ratio = d / pinchDist;
 pinchDist = d;
 applyZoomChange(ratio);
 } else if (e.touches.length === 1) {
-const t = e.touches[0];
+const t = e.touches.item(0);
 if (t) move(t.clientX, t.clientY);
 }
 }, { passive: true });
@@ -499,6 +500,7 @@ window.addEventListener('resize', function() {
 W = c.width = window.innerWidth;
 H = c.height = window.innerHeight;
 });
+
 function burstHollowPurple(sPurple, now) {
 exploding = true;
 expTime = now;
@@ -562,6 +564,7 @@ const purplePts = makeParticles(2500, bigRadius, 'purple');
 const old = [];
 for (let i = 0; i < sBlue.pts.length; i++) old.push({ p: sBlue.pts[i], s: sBlue });
 for (let i = 0; i < sRed.pts.length; i++) old.push({ p: sRed.pts[i], s: sRed });
+
 for (let i = 0; i < purplePts.length; i++) {
 const mp = purplePts[i];
 const src = old[i % old.length];
@@ -622,6 +625,7 @@ for (let i = 0; i < group[g].pts.length; i++) {
 old.push({ p: group[g].pts[i], s: group[g] });
 }
 }
+
 for (let i = 0; i < merged.length; i++) {
 const mp = merged[i];
 const src = old[i % old.length];
@@ -635,7 +639,6 @@ mp.vx = (mp.x / d) * bs - (mp.y / d) * sw + (Math.random() - 0.5) * 18;
 mp.vy = (mp.y / d) * bs + (mp.x / d) * sw + (Math.random() - 0.5) * 18;
 mp.vz = (mp.z / d) * bs + (Math.random() - 0.5) * 28;
 }
-
 spheres = [{
 id: 1, type: 'normal', cx: mx, cy: my, vx: 0, vy: 0, r: R, scaleMult: 1,
 rx: 0.2, ry: 0, rvx: 0.004, rvy: 0.028, st: now, dur: 10000, pts: merged
@@ -692,6 +695,7 @@ if (dBR <= (sBlue.r + sRed.r) * 0.78) {
 combineHollowPurple(sBlue, sRed, now);
 }
 }
+
 if (!exploding && spheres.length >= 4) {
 let avgX = 0;
 let avgY = 0;
@@ -713,7 +717,6 @@ triggerCosmicRayBurst(spheres, now);
 }
 }
 }
-
 if (exploding) {
 if (spheres[0]) {
 spheres[0].cx *= 0.97;
@@ -763,6 +766,7 @@ ctx.arc(x, y, r, 0, Math.PI * 2);
 ctx.strokeStyle = 'rgba(' + (w.col || '0,240,255') + ',' + w.a + ')';
 ctx.lineWidth = 4 * w.a + 1;
 ctx.stroke();
+
 if (w.a <= 0.012) waves.splice(i, 1);
 }
 for (let i = 0; i < spheres.length; i++) {
@@ -782,7 +786,6 @@ const sY = Math.sin(s.ry);
 const cX = Math.cos(s.rx);
 const sX = Math.sin(s.rx);
 const sm = s.scaleMult || 1;
-
 for (let j = 0; j < s.pts.length; j++) {
 const p = s.pts[j];
 p.vx = (p.vx + (p.ox * sm - p.x) * spr) * damp;
